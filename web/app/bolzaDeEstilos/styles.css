@@ -10768,3 +10768,66 @@ body.view-home #home-screen { top: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   .modal, .dlg { animation: none; }
 }
+
+
+/* =====================================================================
+   VISTAS v2 (2026-11-28): la app es SIEMPRE oscura y su paleta es la del Home v2.
+   Este :root va último a propósito y pisa la paleta oscura de arriba (que se dejó con sus
+   mediciones comentadas, por historia). Así TODAS las vistas —organigrama, canvas,
+   actividades, Object, orquestador, Documents, Code map— toman la estética nueva de una,
+   porque se pintan con estos tokens. El tema claro se fue (ui.js); las reglas
+   `[data-theme="light"]` de arriba quedaron muertas. Doc 08 §Vistas v2.
+   ===================================================================== */
+:root {
+  --bg:            #0b0d12;
+  --surface:       #12141a;
+  --surface-el:    #171a21;
+  --surface2:      #1c2029;
+  --border:        #262a34;   /* opacos: hay bordes que se apoyan sobre otros colores */
+  --border-strong: #363b48;
+  --overlay:       rgba(4, 5, 8, .6);
+  --text:           #f4f5f8;
+  --text-secondary: #b6bbc6;
+  --text-muted:     #8a91a0;
+  --accent:        #4565e8;   /* 4.9:1 con texto blanco: sigue pasando AA en los botones rellenos */
+  --accent-dim:    rgba(91, 124, 255, .16);
+  --accent-hover:  #3a57d6;
+  --accent-text:   #ffffff;
+  --wire-color:    #3a3f4b;
+  --wire-inner:    #4565e8;
+  --doc-page:      #171a21;
+  --doc-page-text: #f4f5f8;
+  --doc-page-muted:#8a91a0;
+  --doc-line:      #262a34;
+  --hover-wash:    rgba(255, 255, 255, .06);
+  --press-wash:    rgba(255, 255, 255, .10);
+  color-scheme: dark;
+}
+body { background: var(--bg); }
+
+/* el board: los puntos del Home (más tenues que los de antes, que estaban al 40%) */
+#board { background-image: radial-gradient(circle, rgba(255,255,255,.11) 1px, transparent 1px); }
+
+/* la barra de herramientas de cada vista: vidrio, con el filo de la barra de arriba */
+.toolbar {
+  background: rgba(11,13,18,.88);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom-color: rgba(255,255,255,.06);
+}
+.toolbar button:not(:disabled):hover { box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset; }
+
+/* el explorador (izquierda) */
+#tree-aside {
+  background: linear-gradient(180deg, rgba(18,20,27,.97), rgba(11,13,18,.98));
+  border-right-color: rgba(255,255,255,.06);
+}
+
+/* los controles de zoom: vidrio */
+#zoom-controls .zoom-btn {
+  background: rgba(18,20,27,.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255,255,255,.1);
+}
+#zoom-controls .zoom-btn:hover { background: rgba(91,124,255,.16); border-color: rgba(138,165,255,.45); }

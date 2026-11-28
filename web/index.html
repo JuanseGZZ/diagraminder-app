@@ -47,7 +47,7 @@
   <!-- ?v= rompe el cache del borde cuando cambia el CSS. El nginx de infra/web ya
        manda no-cache, pero una copia vieja YA cacheada sobrevive hasta su TTL: subir
        este número la invalida al instante (index.html se sirve siempre fresco). -->
-  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=114">
+  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=115">
 </head>
 
 <body>
@@ -453,21 +453,7 @@
         <p class="voice-hint sp-hint" id="voice-hint"></p>
       </section>
 
-      <section class="side-panel-group">
-        <header class="sp-group-head">
-          <h3 class="side-panel-group-title">Appearance</h3>
-        </header>
-        <div class="sp-row">
-          <div class="sp-row-label"><b>Theme</b></div>
-          <div class="sp-row-ctl">
-            <!-- un solo botón con un solo handler (ui.js): la mitad marcada sigue a html[data-theme] -->
-            <button id="theme-toggle" type="button" title="Toggle theme" aria-label="Theme">
-              <span class="sp-seg-opt" data-v="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Light</span>
-              <span class="sp-seg-opt" data-v="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>Dark</span>
-            </button>
-          </div>
-        </div>
-      </section>
+      <!-- «Appearance» (el interruptor Claro|Oscuro) se fue el 2026-11-28: la app es siempre oscura (ui.js) -->
     </div>
 
     <!-- footer pinneado al fondo: estado de la conexión + conectar (web) / This program (desktop) -->
@@ -1579,7 +1565,7 @@
   <!-- ?v= igual que en el CSS: mientras el zone setting "Browser Cache TTL" de
        Cloudflare pise el no-cache del origen, subir este número es lo único que
        invalida el bundle YA cacheado en los navegadores. -->
-  <script type="module" src="./dist/bundle.js?v=114"></script>
+  <script type="module" src="./dist/bundle.js?v=115"></script>
   <!-- el aviso de estadísticas: solo en diagraminder.com, y el beacon solo si se acepta -->
   <script src="/legal/consent.js?v=2" defer></script>
 </body>
