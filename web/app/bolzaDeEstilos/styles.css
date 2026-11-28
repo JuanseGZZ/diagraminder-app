@@ -10537,8 +10537,8 @@ body.dm-tour-open { overflow: hidden; }
 .draw-width i { display: block; border-radius: 50%; background: var(--text-secondary); }
 .draw-width.is-on { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .draw-width.is-on i { background: var(--text); }
-.draw-root[data-tool="eraser"] .draw-colors, .draw-root[data-tool="hand"] .draw-colors,
-.draw-root[data-tool="eraser"] .draw-widths, .draw-root[data-tool="hand"] .draw-widths { opacity: .4; }
+.draw-root[data-tool="eraser"] .draw-colors, .draw-root[data-tool="hand"] .draw-colors, .draw-root[data-tool="select"] .draw-colors,
+.draw-root[data-tool="eraser"] .draw-widths, .draw-root[data-tool="hand"] .draw-widths, .draw-root[data-tool="select"] .draw-widths { opacity: .4; }
 .draw-zoom, .draw-pagenum { min-width: 42px; text-align: center; font: 500 11.5px/1 var(--font-mono); color: var(--text-muted); }
 .draw-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0f0f12; }
 .draw-root[data-bg="light"] .draw-stage { background: #d9d8d3; }
@@ -10547,6 +10547,16 @@ body.dm-tour-open { overflow: hidden; }
 .draw-live { cursor: crosshair; }
 .draw-root[data-tool="hand"] .draw-live { cursor: grab; }
 .draw-root[data-tool="eraser"] .draw-live { cursor: cell; }
+.draw-root[data-tool="select"] .draw-live { cursor: default; }
+/* la foto seleccionada (doc 30 §5c): el marco no tapa el lienzo; la esquina y el ✕ sí se tocan */
+.draw-sel { position: absolute; z-index: 5; pointer-events: none; box-sizing: border-box;
+  border: 1.5px solid var(--accent); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.draw-sel.hidden { display: none; }
+.draw-sel-grip { position: absolute; right: -8px; bottom: -8px; width: 16px; height: 16px; pointer-events: auto;
+  touch-action: none; cursor: nwse-resize; border-radius: 4px; background: var(--accent); border: 2px solid var(--bg); box-sizing: border-box; }
+.draw-sel .draw-sel-del { position: absolute; top: -36px; right: -2px; pointer-events: auto;
+  background: var(--bg); border: 1px solid var(--border-strong); color: var(--text); }
+.draw-sel .draw-sel-del:hover { color: #ff6b6b; }
 .draw-menu-wrap { position: relative; display: inline-flex; }
 .draw-menu {
   position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; min-width: 150px; padding: 4px;
