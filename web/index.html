@@ -47,13 +47,13 @@
   <!-- ?v= rompe el cache del borde cuando cambia el CSS. El nginx de infra/web ya
        manda no-cache, pero una copia vieja YA cacheada sobrevive hasta su TTL: subir
        este número la invalida al instante (index.html se sirve siempre fresco). -->
-  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=112">
+  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=113">
 </head>
 
 <body>
   <header class="app-header">
     <nav class="nav">
-      <a class="brand" href="#"><span class="brand-name">Diagra<span class="brand-accent">Minder</span></span></a>
+      <a class="brand" href="#"><img class="brand-logo" src="/brand/logo.svg?v=2" alt="" width="22" height="22"><span class="brand-name">Diagra<span class="brand-accent">Minder</span></span></a>
 
       <!-- Toggle mobile (CSS-only) -->
       <input id="nav-open" class="nav-open" type="checkbox" hidden>
@@ -254,7 +254,10 @@
        localBackend.js, voice y ui.js (tema). -->
   <aside id="ia-aside" class="side-panel side-panel-right">
     <div class="side-panel-header">
-      <span class="side-panel-title">Settings</span>
+      <div class="side-panel-heading">
+        <span class="side-panel-title">Settings</span>
+        <span class="side-panel-sub">Connection, AI providers, tokens and appearance.</span>
+      </div>
       <button class="side-panel-close" data-close="ia-aside" title="Close">✕</button>
     </div>
     <div class="side-panel-body">
@@ -482,6 +485,9 @@
       </div>
     </footer>
   </aside>
+  <!-- el velo del modal de Ajustes: va JUSTO después del aside (lo prende `#ia-aside.open + …`).
+       Un clic acá es un clic «afuera»: ui.js ya cierra los paneles con eso. -->
+  <div class="settings-backdrop" aria-hidden="true"></div>
 
 
   <!-- ===== CHAT IA ===== -->
@@ -1573,7 +1579,7 @@
   <!-- ?v= igual que en el CSS: mientras el zone setting "Browser Cache TTL" de
        Cloudflare pise el no-cache del origen, subir este número es lo único que
        invalida el bundle YA cacheado en los navegadores. -->
-  <script type="module" src="./dist/bundle.js?v=112"></script>
+  <script type="module" src="./dist/bundle.js?v=113"></script>
   <!-- el aviso de estadísticas: solo en diagraminder.com, y el beacon solo si se acepta -->
   <script src="/legal/consent.js?v=2" defer></script>
 </body>

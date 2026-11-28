@@ -10412,3 +10412,205 @@ html[lang="es"] #home-screen .hv-h1 { font-size: 74px; max-width: 1080px; }
 .cm-code-text .tk-deco { color: var(--tk-deco); }
 .cm-code-text .tk-tag  { color: var(--tk-tag); }
 .cm-code-text .tk-attr { color: var(--tk-attr); }
+
+/* =====================================================================
+   NAV v2 + SETTINGS como modal (2026-11-28) — con la estética del Home v2.
+   Siempre OSCUROS, como el Home (decisión del usuario): redeclaran los tokens del
+   tema oscuro adentro de su caja, así lo de adentro (menús, filas de Ajustes) se ve
+   bien aunque el tema global sea claro. Ningún id ni clase que use el JS cambió:
+   Ajustes sigue siendo #ia-aside.side-panel y se abre con `.open` (ui.js, y lo abren
+   backendGate, iaChat, tokens y tunnelAviso); solo cambia CÓMO se ve.
+   Doc 08 §Navbar v2 y §Settings.
+   ===================================================================== */
+.app-header, #ia-aside {
+  --bg: #0b0d12; --surface: #12141a; --surface-el: #171a21; --surface2: #1c2029;
+  --border: rgba(255,255,255,.09); --border-strong: rgba(255,255,255,.16);
+  --text: #f4f5f8; --text-secondary: #b6bbc6; --text-muted: #8a91a0;
+  --accent: #5b7cff; --accent-dim: rgba(91,124,255,.16); --accent-hover: #4a6cf0; --accent-text: #fff;
+  --hover-wash: rgba(255,255,255,.06); --press-wash: rgba(255,255,255,.10);
+  --shadow-pop: 0 24px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+
+/* ---------- la barra ---------- */
+.app-header {
+  background: rgba(9,10,14,.74);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  backdrop-filter: saturate(1.5) blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 12px 32px -22px #000;
+  /* al cargar, baja desde arriba. `backwards` y no `both`: con `both` el transform
+     final quedaría pegado y la barra no se podría esconder al scrollear */
+  animation: nav2-drop .8s cubic-bezier(.2,.8,.2,1) backwards;
+}
+.app-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(138,165,255,.5) 30%, rgba(255,145,87,.42) 70%, transparent);
+}
+@keyframes nav2-drop { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+/* y sus ítems se despliegan uno detrás del otro */
+.nav-list > li { animation: nav2-item .6s cubic-bezier(.2,.8,.2,1) backwards; }
+.brand { animation: nav2-item .6s cubic-bezier(.2,.8,.2,1) .15s backwards; }
+.nav-list > li:nth-child(1) { animation-delay: .22s; } .nav-list > li:nth-child(2) { animation-delay: .26s; }
+.nav-list > li:nth-child(3) { animation-delay: .30s; } .nav-list > li:nth-child(4) { animation-delay: .34s; }
+.nav-list > li:nth-child(5) { animation-delay: .38s; } .nav-list > li:nth-child(6) { animation-delay: .42s; }
+.nav-list > li:nth-child(7) { animation-delay: .46s; } .nav-list > li:nth-child(8) { animation-delay: .50s; }
+.nav-list > li:nth-child(n+9) { animation-delay: .54s; }
+@keyframes nav2-item { from { opacity: 0; transform: translateY(-10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+.brand { gap: 9px; color: #f4f5f8; font-weight: 650; }
+.brand-logo { width: 22px; height: 22px; display: block; flex: none; }
+.brand-accent, [data-theme="light"] .brand-accent { color: #8aa5ff; }
+
+.app-header .nav-item summary,
+.app-header .nav-home-btn,
+.app-header .nav-lang-select { height: 34px; border-radius: 10px; color: #b6bbc6; font-weight: 500; }
+.app-header .nav-item summary:hover,
+.app-header .nav-home-btn:hover,
+.app-header .nav-lang-select:hover { background: rgba(255,255,255,.06); color: #fff; }
+.app-header .nav-item details[open] > summary { background: rgba(255,255,255,.08); color: #fff; }
+.app-header .nav-home-btn.layout-active {
+  background: rgba(91,124,255,.16); color: #fff; box-shadow: 0 0 0 1px rgba(91,124,255,.38) inset;
+}
+
+/* Projects · AI · Settings: pastillas de vidrio, como los botones del Home */
+.app-header .nav-projects-btn,
+.app-header .nav-pill,
+.app-header #ia-btn {
+  height: 34px; border: 0; border-radius: 10px;
+  background: rgba(255,255,255,.04); box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset;
+  color: #d4d8e1; font-weight: 500;
+  transition: background .15s, box-shadow .15s, color .15s, transform .15s;
+}
+.app-header .nav-projects-btn:hover,
+.app-header .nav-pill:hover,
+.app-header #ia-btn:hover { background: rgba(255,255,255,.08); box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset; color: #fff; transform: translateY(-1px); }
+.app-header .nav-projects-btn.is-open,
+.app-header .nav-pill.is-open,
+.app-header #ia-btn.is-open {
+  background: rgba(91,124,255,.18); color: #fff;
+  box-shadow: 0 0 0 1px rgba(138,165,255,.55) inset, 0 6px 22px -8px rgba(91,124,255,.8);
+}
+.app-header .nav-pill svg, .app-header #ia-btn svg, .app-header .nav-projects-btn .ui-ico { color: #8aa5ff; }
+
+/* los desplegables (File, Edit, View, GitHub, Help) */
+.app-header .menu {
+  top: calc(100% + 10px);
+  padding: 6px;
+  border: 0; border-radius: 14px;
+  background: rgba(16,18,24,.94);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.09) inset, 0 28px 70px -20px #000, 0 0 60px -30px rgba(91,124,255,.6);
+  animation: nav2-menu .22s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes nav2-menu { from { opacity: 0; transform: translateY(-6px) scale(.97); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.app-header .menu button,
+.app-header .menu .menu-link { border-radius: 9px; color: #d4d8e1; }
+.app-header .menu button:hover:not(:disabled),
+.app-header .menu .menu-link:hover { background: rgba(91,124,255,.16); color: #fff; }
+.app-header .menu button:disabled { color: #5f6573; }
+.app-header .menu .sep { background: rgba(255,255,255,.07); }
+.app-header .nav-lang-select option { background: #12141a; color: #f4f5f8; }
+
+/* ---------- en el Home: flota arriba, se va al bajar y vuelve al subir ----------
+   La barra pasa a `fixed` sobre el Home (que ahora arranca en top:0 y le deja su
+   lugar con padding), así lo que hay debajo se ve a través del vidrio. La clase
+   `nav-away` la pone app/homeField.js mirando el scroll de #home-screen. */
+body.view-home .app-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(7,8,11,.38);
+  border-bottom-color: transparent;
+  box-shadow: none;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), background .3s, box-shadow .3s;
+}
+body.view-home.nav-scrolled .app-header { background: rgba(9,10,14,.8); box-shadow: 0 12px 32px -22px #000; }
+body.view-home.nav-away .app-header { transform: translateY(-115%); }
+body.view-home #home-screen { top: 0 !important; }
+#home-screen .hv-hero { padding-top: 56px; }
+
+/* ---------- Ajustes: un modal ---------- */
+#ia-aside.side-panel {
+  top: 50%; left: 50%; right: auto; bottom: auto;
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(86vh, 860px);
+  border: 0; border-radius: 22px;
+  background: linear-gradient(180deg, rgba(22,25,33,.97), rgba(12,14,19,.98));
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 50px 140px -30px #000, 0 0 140px -40px rgba(91,124,255,.5);
+  color: var(--text);
+  overflow: hidden;
+  z-index: 95;
+  /* cerrado: transparente y sin clics, SIN `visibility: hidden` — e2e-desktop mide con
+     display/visibility qué esconde el modo escritorio, y lo de adentro tiene que seguir
+     contando como «se ve» a ese nivel (como cuando era un panel fuera de pantalla) */
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, -46%) scale(.96);
+  transition: opacity .2s ease, transform .32s cubic-bezier(.2,.8,.2,1);
+}
+#ia-aside.side-panel.open {
+  opacity: 1; pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+/* el filo con brillo azul → naranja, como la ventana de la demo del Home */
+#ia-aside.side-panel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: linear-gradient(140deg, rgba(138,165,255,.55), rgba(255,255,255,.04) 35%, rgba(255,255,255,.02) 65%, rgba(255,145,87,.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+#ia-aside.side-panel::after {
+  content: ""; position: absolute; width: 360px; height: 220px; left: -80px; top: -120px; border-radius: 50%; pointer-events: none;
+  background: rgba(91,124,255,.22); filter: blur(70px);
+}
+#ia-aside .side-panel-header { position: relative; z-index: 1; height: auto; padding: 22px 18px 18px 26px; border-bottom: 1px solid rgba(255,255,255,.07); }
+#ia-aside .side-panel-heading { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+#ia-aside .side-panel-title { font: 650 22px/1.1 'Inter', system-ui, sans-serif; letter-spacing: -0.03em; }
+#ia-aside .side-panel-sub { font-size: 13.5px; color: #8a91a0; }
+#ia-aside .side-panel-close { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.04); box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset; }
+#ia-aside .side-panel-close:hover { background: rgba(255,255,255,.09); }
+#ia-aside .side-panel-body { position: relative; z-index: 1; padding: 16px 18px 6px; display: flex; flex-direction: column; gap: 12px; }
+#ia-aside .side-panel-group {
+  border-radius: 16px; padding: 18px 18px 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset;
+}
+#ia-aside .side-panel-group + .side-panel-group { border-top: 0; }
+#ia-aside .side-panel-footer { position: relative; z-index: 1; padding: 16px 26px 20px; border-top: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02); }
+.side-panel-sub { display: none; }
+#ia-aside .side-panel-sub { display: block; }
+
+/* el velo va DEBAJO de la barra (z 80): con Ajustes abierto la barra se sigue usando de
+   un clic —«AI» abre el chat y cierra Ajustes, «Settings» lo cierra—, como cuando era
+   un panel lateral. e2e-ia-backend vuelve al chat así. */
+.settings-backdrop {
+  position: fixed; inset: 0; z-index: 79;
+  background: rgba(4,5,8,.55);
+  -webkit-backdrop-filter: blur(6px) saturate(.9);
+  backdrop-filter: blur(6px) saturate(.9);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease;
+}
+#ia-aside.open + .settings-backdrop { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 640px) {
+  #ia-aside.side-panel { width: calc(100vw - 16px); max-height: 92vh; border-radius: 18px; }
+  #ia-aside .side-panel-body { padding: 12px 10px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-header, .nav-list > li, .brand, .app-header .menu { animation: none; }
+  body.view-home .app-header, #ia-aside.side-panel, .settings-backdrop { transition: none; }
+}
+/* en el tema claro el vidrio transparentaría el fondo claro y se vería gris */
+[data-theme="light"] .app-header { background: rgba(10,11,15,.95); }
+/* los botones de adentro de Ajustes: vidrio, y «Connect backend» como el principal */
+#ia-aside .side-panel-btn {
+  border: 0; border-radius: 10px; min-height: 34px;
+  background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset;
+  color: #f4f5f8; transition: background .15s, box-shadow .15s;
+}
+#ia-aside .side-panel-btn:hover { background: rgba(255,255,255,.1); box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset; }
+#ia-aside #ia-connect-local {
+  background: linear-gradient(180deg, #5b7cff, #3d5cf0); color: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 8px 26px -10px rgba(80,110,255,.9);
+}
