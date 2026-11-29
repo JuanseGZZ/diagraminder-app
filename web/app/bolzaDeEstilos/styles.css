@@ -10712,3 +10712,122 @@ body { background: var(--bg); }
   border-color: rgba(255,255,255,.1);
 }
 #zoom-controls .zoom-btn:hover { background: rgba(91,124,255,.16); border-color: rgba(138,165,255,.45); }
+
+/* =====================================================================
+   VISTAS v2 · los detalles (2026-11-28): lo que la paleta sola no cambiaba. Botones de
+   la barra de herramientas como pastillas de vidrio (como la barra de arriba), nodos y
+   cartas con relieve y el resplandor azul de la demo del Home al seleccionarlos, la
+   barra de acciones del nodo de vidrio, el explorador, el aviso de backend y el estado
+   vacío del Code map. SOLO CSS.
+   Los nodos llevan un color elegido por el usuario que viaja en el proyecto: acá NO se
+   les toca el `background` (el color ganaría igual si va inline, y si no, se perdería);
+   solo borde, sombra, selección y un brillo arriba como `background-image`.
+   Doc 08 §Vistas v2.
+   ===================================================================== */
+
+/* ---------- la barra de herramientas ---------- */
+.toolbar-btn {
+  border-color: transparent;
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset;
+  color: #d4d8e1;
+  font-weight: 550;
+  transition: background .15s, box-shadow .15s, color .15s, transform .15s;
+}
+.toolbar-btn:hover {
+  background: rgba(255,255,255,.08);
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset;
+  color: #fff;
+  transform: translateY(-1px);
+}
+.toolbar-btn.active,
+.toolbar-btn--menu.is-open {
+  background: rgba(91,124,255,.16);
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(138,165,255,.5) inset, 0 6px 20px -10px rgba(91,124,255,.8);
+  color: #fff;
+}
+.toolbar-btn .toolbar-btn-ico { color: #8aa5ff; }
+.toolbar-btn--clear { box-shadow: 0 0 0 1px rgba(201,68,68,.35) inset; }
+.toolbar-btn--clear:hover { background: var(--danger-dim); box-shadow: 0 0 0 1px rgba(201,68,68,.7) inset; color: #ffb4b4; }
+
+/* ---------- nodos del canvas (toda la familia free) ---------- */
+.free-node {
+  border-color: rgba(255,255,255,.1);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 40%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px -20px #000;
+  transition: border-color .15s, box-shadow .2s;
+}
+.free-node:hover { border-color: rgba(255,255,255,.18); }
+.free-node.selected {
+  outline: 1.5px solid #6d8bff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(91,124,255,.14), 0 0 40px -8px rgba(91,124,255,.6), 0 16px 40px -20px #000;
+}
+/* la barra de acciones del nodo seleccionado: vidrio */
+.free-node-bar {
+  padding: 3px;
+  gap: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(16,18,24,.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 12px 30px -12px #000;
+}
+.free-node-bar-btn { border-radius: 7px; color: #b6bbc6; }
+.free-node-bar-btn:hover { background: rgba(91,124,255,.18); color: #fff; }
+
+/* ---------- cartas del organigrama ---------- */
+.box { box-shadow: inset 0 3px 0 var(--box-color, transparent), 0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px -20px #000; }
+.box:hover { box-shadow: inset 0 3px 0 var(--box-color, transparent), 0 20px 50px -20px #000, 0 0 0 1px rgba(255,255,255,.08); }
+.box:is(.selected, .is-selected, :focus-visible) {
+  outline: 1.5px solid #6d8bff;
+  outline-offset: 3px;
+  box-shadow: inset 0 3px 0 var(--box-color, transparent), 0 0 0 6px rgba(91,124,255,.13), 0 0 40px -8px rgba(91,124,255,.55);
+}
+
+/* ---------- el explorador ---------- */
+.aside-title { font-family: var(--font-mono); letter-spacing: .14em; color: #9db3ff; }
+.aside-tree .aside-row { border-radius: 9px; transition: background .12s; }
+.aside-tree .aside-row:hover { background: rgba(255,255,255,.05); }
+.exp-search-input { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); border-radius: 10px; }
+.exp-search-input:focus { border-color: rgba(138,165,255,.7); box-shadow: 0 0 0 4px rgba(91,124,255,.15); }
+
+/* ---------- el aviso de «este diagrama necesita el backend» ---------- */
+.backend-gate {
+  background: linear-gradient(90deg, rgba(91,124,255,.16), rgba(91,124,255,.05) 60%, rgba(255,145,87,.06));
+  border-bottom: 1px solid rgba(138,165,255,.35);
+}
+.backend-gate-icon { color: #8aa5ff; }
+.backend-gate-btn {
+  border: 0; border-radius: 10px;
+  background: linear-gradient(180deg, #5b7cff, #3d5cf0);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 6px 20px -8px rgba(80,110,255,.9);
+}
+.backend-gate-btn:hover { background: linear-gradient(180deg, #6b89ff, #4a69f2); }
+.backend-gate-btn.is-ghost { background: rgba(255,255,255,.04); color: #d4d8e1; box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset; }
+.backend-gate-btn.is-ghost:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+/* ---------- el Code map vacío ---------- */
+.cm-empty-title { font-size: 30px; letter-spacing: -0.035em; font-weight: 650; }
+.cm-empty-feat {
+  border: 0; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset;
+}
+.cm-empty-feat svg { color: #8aa5ff; }
+.cm-btn-primary {
+  border: 0; border-radius: 10px;
+  background: linear-gradient(180deg, #5b7cff, #3d5cf0);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 8px 26px -10px rgba(80,110,255,.9);
+}
+.cm-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #6b89ff, #4a69f2); }
+.cm-choose { height: 40px; padding: 0 18px; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar-btn, .free-node { transition: none; }
+  .toolbar-btn:hover { transform: none; }
+}
