@@ -135,56 +135,7 @@
   --aside-w: 260px;
 }
 
-[data-theme="light"] {
-  /* Contraparte clara del DS v2: MISMA lógica de elevación que el oscuro, pero
-     al revés — cada capa se ACLARA al subir, y la card es blanco puro.
-     El acento y los --node-* NO se redefinen: son los mismos en ambos temas
-     (los de nodo porque se serializan al proyecto; ver :root). */
-  --bg:            #eef0f3;   /* canvas   */
-  --surface:       #f4f5f7;   /* panel    */
-  --surface-el:    #f8f9fa;   /* elevated */
-  --surface2:      #ffffff;   /* card     */
-  --border:        #dcdfe4;   /* sutil    */
-  --border-strong: #c3c8d1;   /* de control */
-  --overlay:       rgba(20, 22, 28, .35);
-
-  --text:           #1a1d24;
-  --text-secondary: #4b5160;
-  --text-muted:     #7d8494;
-
-  /* --accent se mantiene (#3f6bc9): pasa AA sobre blanco y sobre las superficies
-     oscuras, así que la marca no cambia entre temas. */
-  --accent-dim:    rgba(63, 107, 201, .12);   /* lavado para hovers */
-  --accent-hover:  #2e5199;
-  --success:       #2f8a4d;
-  --success-text:  #ffffff;
-  --warning:       #b3822f;
-  --warning-text:  #ffffff;
-  --danger:        #c33f3f;
-  --danger-dim:    rgba(195, 63, 63, .12);
-  --danger-hover:  #a83737;
-
-  --wire-color:    #c3c8d1;    /* cables visibles sobre el fondo claro */
-  --wire-inner:    rgba(63, 107, 201, .5);
-
-  /* sombras suaves (las negras del tema oscuro ensucian el claro) */
-  --shadow-el:     0 1px 2px rgba(20,24,32,.06), 0 6px 16px rgba(20,24,32,.06);
-  --shadow-aside:  2px 0 3px -2px rgba(20,24,32,.10), 8px 0 16px -8px rgba(20,24,32,.14);
-  --shadow-toolbar: 0 2px 3px -2px rgba(20,24,32,.10), 0 8px 16px -8px rgba(20,24,32,.14);
-  --shadow-pop:    0 4px 10px rgba(20,24,32,.08), 0 16px 36px rgba(20,24,32,.10);
-  --shadow-deep:   0 8px 20px rgba(20,24,32,.10), 0 32px 64px rgba(20,24,32,.14);
-
-  /* hoja del editor maximizado — blanca en modo claro */
-  --doc-page:      #ffffff;
-  --doc-page-text: #1a1d24;
-  --doc-page-muted:#7d8494;
-  --doc-line:      #dcdfe4;
-}
-
 /* puntos del canvas en oscuro para que se vean sobre el fondo claro */
-[data-theme="light"] #board {
-  background-image: radial-gradient(circle, rgba(17, 24, 39, .13) 1px, transparent 1px);
-}
 
 /* (la sombra del header ya sale suave del var --shadow-el en tema claro) */
 
@@ -226,12 +177,6 @@
   --i-chev-down-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838b9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --i-globe-muted:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838b9b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18'/%3E%3C/svg%3E");
   --i-search-muted:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838b9b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
-}
-
-[data-theme="light"] {
-  --hover-wash: rgba(26, 29, 36, .05);
-  --press-wash: rgba(26, 29, 36, .08);
-  --doc-backdrop: #e3e6eb;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1351,11 +1296,6 @@ body {
   --oi-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
   --oi-layers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838b9b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5-9 5-9-5z'/%3E%3Cpath d='m3 13 9 5 9-5'/%3E%3C/svg%3E");
 }
-[data-theme="light"] :is(.free-node[class*="type-obj"], .obj-edge-label, .qz-modal.obj-modal,
-  .qz-modal.obj-env-modal, .qz-modal.obj-import-modal, #obj-toolbar-controls, .obj-toolbar-controls) {
-  --obj-field: var(--surface2);
-  --obj-code:  color-mix(in srgb, var(--bg) 55%, var(--surface));
-}
 
 /* node colour per type (fixed hex via --node-*) */
 .free-node.type-objclass      { --obj-c: var(--node-agent); }
@@ -1603,11 +1543,10 @@ body {
 .obj-edge-label[data-kind="elem"]  { --e: var(--node-task); }
 .obj-edge-label[data-kind="body"]  { --e: var(--node-fetch); }
 .obj-edge-label[data-kind="inherits"] { font-family: var(--font-ui); font-style: italic; }
-[data-theme="light"] .obj-edge-label { background: var(--surface2); box-shadow: 0 1px 2px rgba(20,24,32,.08); }
 
 /* ---------- 4. modal shell (scoped; global .qz-* untouched) ---------- */
 .qz-modal.obj-modal { width: min(760px, 94vw); position: relative; color-scheme: dark; }
-[data-theme="light"] .qz-modal.obj-modal { color-scheme: light; }
+
 .qz-modal.obj-modal:not(.obj-bigtext-modal, .obj-webview-modal, .obj-treeview-modal) {
   display: flex; flex-direction: column;
   padding: 0; overflow: hidden;
@@ -1753,7 +1692,7 @@ body {
 .obj-modal input[type="checkbox"]:not(.obj-attr-arr input, .obj-summary-chk, .qz-opt-edit input):checked { background: var(--accent); }
 .obj-modal input[type="checkbox"]:not(.obj-attr-arr input, .obj-summary-chk, .qz-opt-edit input):checked::before { transform: translateX(14px); background: #fff; }
 .obj-modal input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-[data-theme="light"] .obj-modal input[type="checkbox"]:not(.obj-attr-arr input, .obj-summary-chk, .qz-opt-edit input)::before { background: #fff; }
+
 /* switch + its text label on one line (webhook, secret…) */
 .obj-modal label:has(> input[type="checkbox"]) {
   display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
@@ -2100,7 +2039,7 @@ body {
   min-height: 28px; font: 400 12px/1.3 var(--font-mono);
   background: var(--surface); border-color: var(--border);
 }
-[data-theme="light"] .obj-env-table :is(input:not([type]), input[type="text"], input[type="password"]) { background: var(--surface-el); }
+
 .obj-env-name { display: flex; align-items: center; gap: 7px; cursor: pointer; min-width: 0; }
 .obj-env-name input[type="radio"] {
   appearance: none; -webkit-appearance: none; flex: 0 0 auto;
@@ -2418,7 +2357,6 @@ body {
   --orch-i-stop:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3C/svg%3E");
   --orch-i-dot:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E");
 }
-html[data-theme=light] { --ag-mix: 12%; }
 
 /* shared helpers */
 :is(.free-node, .orch-pop, .orch-panel, .orch-modal) {
@@ -2630,7 +2568,6 @@ html[data-theme=light] { --ag-mix: 12%; }
   opacity: .5; filter: saturate(.5);
 }
 
-
 /* ==========================================================================
    B · HOVER POPOVER — screen space (not scaled by canvas zoom), beside the node
    JS: show after 350 ms hover, hide 150 ms after leaving node+popover, hide on pointerdown/drag/wheel.
@@ -2693,7 +2630,6 @@ html[data-theme=light] { --ag-mix: 12%; }
 .orch-pop-link:nth-of-type(3) ~ .orch-pop-hint { flex-basis: 100%; padding: 4px 8px 2px; }
 .orch-pop-hint { margin-left: auto; padding-right: 6px; font: 400 10.5px/1 var(--font-mono); color: var(--text-muted); white-space: nowrap; }
 
-
 /* ---- motion (v2) ---- */
 /* ---------- motion ---------- */
 @keyframes orch-spin { to { transform: rotate(360deg); } }
@@ -2706,7 +2642,6 @@ html[data-theme=light] { --ag-mix: 12%; }
 @media (prefers-reduced-motion: reduce) {
   .free-node, .free-node *, .orch-bar *, .orch-run-dot, .orch-edge-live, .orch-panel *, .orch-pop { animation: none !important; }
 }
-
 
 /* ---- BARRA DEL RUN, RUNS Y TIMELINE (rediseño v2, orchestrator-v2.css §8–11) ---- */
 /* la barra queda donde estaba (Design no la movió): abajo al centro, sobre el board */
@@ -2913,7 +2848,6 @@ html[data-theme=light] { --ag-mix: 12%; }
 .orch-tl-state .orch-tl-txt { color: var(--text-muted); }
 :is(.orch-tl-ask, .orch-tl-final, .orch-tl-err) .orch-tl-mk { background: var(--k); color: var(--surface); }
 :is(.orch-tl-ask, .orch-tl-final, .orch-tl-err) .orch-tl-txt { color: var(--text); }
-
 
 /* lo que el DOM de la app agrega a Runs */
 .orch-run-item { position: relative; }
@@ -3241,7 +3175,6 @@ html[data-theme=light] { --ag-mix: 12%; }
   .orch-row { grid-template-columns: minmax(0, 1fr); }
   .orch-modal-foot > .orch-foot-start { margin-right: 0; flex: 1 1 100%; }
 }
-
 
 /* lo que el DOM de la app agrega a lo de Claude Design */
 .orch-panel.hidden { display: none; }
@@ -3800,7 +3733,6 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
   color: var(--text-muted);
   flex: 0 0 auto;
 }
-.side-panel-row #theme-toggle { margin-left: 0; }
 
 /* El VALOR de una fila (una ruta de disco, que puede ser larguísima). Si no se
    acota, el flex item no encoge —min-width:auto por default— y estira el panel:
@@ -4596,7 +4528,6 @@ body.toolbar-collapsed #boardContainer { height: calc(100vh - 56px - var(--backe
 }
 .backend-gate-btn.is-ghost:hover { background: var(--accent-dim); }
 
-
 .newtree-create { background: var(--accent); border: none; color: var(--accent-text); }
 .newtree-create:hover:not(:disabled) { background: var(--accent-hover); }
 .newtree-create:disabled { opacity: .5; cursor: default; }
@@ -5232,7 +5163,7 @@ body.toolbar-collapsed #boardContainer { height: calc(100vh - 56px - var(--backe
   transform: translateX(100%);
   transition: transform .2s var(--ease);
 }
-[data-theme="light"] .side-panel { box-shadow: -2px 0 3px -2px rgba(20,24,32,.10), -8px 0 16px -8px rgba(20,24,32,.14); }
+
 .side-panel.open { transform: translateX(0); }
 @media (prefers-reduced-motion: reduce) { .side-panel { transition: none; } }
 .side-panel-right.open ~ #zoom-controls { display: none; }
@@ -5390,31 +5321,6 @@ body.toolbar-collapsed #boardContainer { height: calc(100vh - 56px - var(--backe
   border-color: color-mix(in oklab, var(--accent) 55%, transparent);
 }
 
-/* theme: the existing toggle button rendered as a Light | Dark segmented control.
-   Both labels are inside the one button; the active side follows [data-theme]. */
-.side-panel #theme-toggle {
-  width: auto; height: var(--ctl-h);
-  margin: 0;
-  display: inline-grid; grid-auto-flow: column; gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text-muted);
-  cursor: pointer;
-}
-.side-panel #theme-toggle:hover { background: var(--bg); border-color: var(--border-strong); }
-.sp-seg-opt {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 0 10px;
-  border-radius: 4px;
-  font: 500 12.5px/1 var(--font-ui);
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-.sp-seg-opt svg { width: 13px; height: 13px; }
-:root:not([data-theme="light"]) .sp-seg-opt[data-v="dark"],
-[data-theme="light"] .sp-seg-opt[data-v="light"] { background: var(--surface-el); color: var(--text); box-shadow: var(--shadow-el); }
-[data-theme="light"] .sp-seg-opt[data-v="light"] { background: var(--surface2); }
 
 /* ---- footer: backend connection ---- */
 .side-panel-footer {
@@ -5646,7 +5552,7 @@ body.toolbar-collapsed #boardContainer { height: calc(100vh - 56px - var(--backe
 .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
 .brand-name { letter-spacing: -0.015em; }
 .brand-accent { color: var(--accent); }
-[data-theme="light"] .brand-accent { color: var(--accent-hover); }
+
 .logo-gem, .brand-word { display: none; }
 
 /* nav list */
@@ -5851,18 +5757,6 @@ body.toolbar-collapsed #boardContainer { height: calc(100vh - 56px - var(--backe
   transition: filter var(--dur) var(--ease);
 }
 .avatar:hover { filter: brightness(1.1); }
-
-#theme-toggle {
-  width: var(--ctl-h); height: var(--ctl-h);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-secondary);
-  display: grid; place-items: center;
-  cursor: pointer;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-#theme-toggle:hover { background: var(--hover-wash); color: var(--text); }
 
 /* pills: AI · Settings — outline, same height as everything else.
    The first pill gets a little air to read as its own group. */
@@ -7576,9 +7470,6 @@ body:has(.modal-overlay:not(.hidden)) #webhub-cursors { display: none !important
 .editor-max-overlay .editor-max-host .doc-page {
   box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 2px 4px rgba(0,0,0,.25), 0 16px 40px rgba(0,0,0,.35);
 }
-[data-theme="light"] .editor-max-overlay .editor-max-host .doc-page {
-  box-shadow: 0 0 0 1px rgba(20,24,32,.06), 0 1px 3px rgba(20,24,32,.08), 0 12px 32px rgba(20,24,32,.10);
-}
 
 /* ===== Regla horizontal (cm REALES — 1cm CSS = 1cm de la hoja) ===== */
 /* Vive entre la toolbar (ribbon) y la hoja; sticky debajo de la toolbar (el
@@ -7882,7 +7773,7 @@ body:has(.modal-overlay:not(.hidden)) #webhub-cursors { display: none !important
   outline: none;
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-[data-theme="light"] .exp-search-input { background: var(--surface2); }
+
 .exp-search-input::placeholder { color: var(--text-muted); opacity: 1; }
 .exp-search-input:hover:not(:focus) { border-color: var(--border-strong); }
 .exp-search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
@@ -9269,8 +9160,6 @@ body.rich-resizing * { cursor: inherit !important; user-select: none; }
 .qz-score-num { font: 800 56px/1 'Inter', system-ui, sans-serif; color: var(--accent); }
 .qz-score-txt { color: var(--text-muted); font-size: 15px; }
 
-
-
 /* ===== Navbar: los menús de PROYECTO solo dentro de un proyecto ===== */
 /* File / Edit / View / Move no tienen sentido en el Home: no hay diagrama sobre el
    cual actuar. Se colapsan con la MISMA técnica que el panel "Options ›" del toolbar
@@ -9333,7 +9222,6 @@ li.nav-actions { flex: 0 0 auto; white-space: nowrap; display: flex; align-items
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 
 /* ===================== TUTORIALES (spotlight) ===================== */
 /* Oscurece todo, recorta el área de la que habla la tarjeta. El recorte NO es un
@@ -9662,7 +9550,6 @@ body.dm-tour-open { overflow: hidden; }
   .voice-call-status { flex-basis: 100%; text-align: center; }
   .voice-orb { width: 76px; height: 76px; }
 }
-
 
 /* ===========================================================================
    CARPETA MONTADA (tipo `editor`) · app/mountedFolder.js
@@ -10397,11 +10284,7 @@ html[lang="es"] #home-screen .hv-h1 { font-size: 74px; max-width: 1080px; }
   --tk-fn: #6cb2f5; --tk-type: #e8c47a; --tk-lit: #f2a46b; --tk-deco: #5fc8d6;
   --tk-tag: #ef7f88; --tk-attr: #e8c47a;
 }
-[data-theme="light"] .cm-code-body {
-  --tk-kw: #8a3fb3; --tk-str: #2f7a32; --tk-num: #a3540f; --tk-com: #6e7684;
-  --tk-fn: #2457b8; --tk-type: #8a6200; --tk-lit: #a3540f; --tk-deco: #0b7285;
-  --tk-tag: #b3263a; --tk-attr: #8a6200;
-}
+
 .cm-code-text .tk-kw   { color: var(--tk-kw); }
 .cm-code-text .tk-str  { color: var(--tk-str); }
 .cm-code-text .tk-num  { color: var(--tk-num); }
@@ -10462,7 +10345,7 @@ html[lang="es"] #home-screen .hv-h1 { font-size: 74px; max-width: 1080px; }
 
 .brand { gap: 9px; color: #f4f5f8; font-weight: 650; }
 .brand-logo { width: 22px; height: 22px; display: block; flex: none; }
-.brand-accent, [data-theme="light"] .brand-accent { color: #8aa5ff; }
+.brand-accent { color: #8aa5ff; }
 
 .app-header .nav-item summary,
 .app-header .nav-home-btn,
@@ -10604,7 +10487,7 @@ body.view-home #home-screen { top: 0 !important; }
   body.view-home .app-header, #ia-aside.side-panel, .settings-backdrop { transition: none; }
 }
 /* en el tema claro el vidrio transparentaría el fondo claro y se vería gris */
-[data-theme="light"] .app-header { background: rgba(10,11,15,.95); }
+
 /* los botones de adentro de Ajustes: vidrio, y «Connect backend» como el principal */
 #ia-aside .side-panel-btn {
   border: 0; border-radius: 10px; min-height: 34px;
@@ -10616,7 +10499,6 @@ body.view-home #home-screen { top: 0 !important; }
   background: linear-gradient(180deg, #5b7cff, #3d5cf0); color: #fff;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 8px 26px -10px rgba(80,110,255,.9);
 }
-
 
 /* =====================================================================
    CHROME v2 (2026-11-28): el panel de Proyectos, el chat de IA y todos los modales y
@@ -10769,14 +10651,13 @@ body.view-home #home-screen { top: 0 !important; }
   .modal, .dlg { animation: none; }
 }
 
-
 /* =====================================================================
    VISTAS v2 (2026-11-28): la app es SIEMPRE oscura y su paleta es la del Home v2.
    Este :root va último a propósito y pisa la paleta oscura de arriba (que se dejó con sus
    mediciones comentadas, por historia). Así TODAS las vistas —organigrama, canvas,
    actividades, Object, orquestador, Documents, Code map— toman la estética nueva de una,
-   porque se pintan con estos tokens. El tema claro se fue (ui.js); las reglas
-   `[data-theme="light"]` de arriba quedaron muertas. Doc 08 §Vistas v2.
+   porque se pintan con estos tokens. El tema claro se fue (ui.js) y sus reglas
+   `[data-theme="light"]` —y las del interruptor— se borraron. Doc 08 §Vistas v2.
    ===================================================================== */
 :root {
   --bg:            #0b0d12;
