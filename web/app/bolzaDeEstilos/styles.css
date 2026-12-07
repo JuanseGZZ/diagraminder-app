@@ -9869,6 +9869,11 @@ html[lang="es"] #home-screen .hv-h1 { font-size: 74px; max-width: 1080px; }
 #home-screen .hv-h1 .hv-you { position: relative; }
 #home-screen .hv-h1 .hv-you::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: .06em; height: .07em; border-radius: 99px; background: var(--hv-you); box-shadow: 0 0 18px var(--hv-blue); transform-origin: 0 50%; animation: hv-underline .9s cubic-bezier(.2,.75,.2,1) 1.1s both; }
 @keyframes hv-underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* `background-clip: text` pinta la letra SOLO dentro de la caja, y con el line-height .98
+   del titular la caja termina antes que las letras que bajan: las g de «agente de código»
+   salían sin el rulo (2026-12-07). El padding agranda la caja hacia abajo y el margen
+   negativo lo devuelve, así el renglón no se mueve. */
+#home-screen .hv-shine { padding-bottom: .2em; margin-bottom: -.2em; }
 #home-screen .hv-shine { display: inline-block; white-space: nowrap; background: linear-gradient(100deg, #ff8a4c 0%, #ff8a4c 35%, #ffd2b5 50%, #ff8a4c 65%, #ff8a4c 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hv-wordin 1s cubic-bezier(.2,.75,.2,1) both, hv-shine 5s linear infinite; }
 @keyframes hv-shine { from { background-position: 120% 0; } to { background-position: -130% 0; } }
 #home-screen .hv-lede { max-width: 660px; font-size: 20px; line-height: 1.55; color: var(--hv-soft); text-wrap: pretty; }

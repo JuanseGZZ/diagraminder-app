@@ -30,7 +30,7 @@ const DOCS = [
 <h2>Three ideas worth knowing up front</h2>
 <ul>
   <li><b>It runs on your machine.</b> The project you share with your agent lives where your agent lives. Projects are stored in your browser and, with the backend running, as real files on your disk.</li>
-  <li><b>Everything is versioned.</b> Changes are snapshotted with date and author, so anything you —or an AI— did can be rolled back.</li>
+  <li><b>Everything is versioned.</b> Every change is saved with its date in the project's history, so anything you —or an AI— did can be rolled back.</li>
   <li><b>The AI is a guest, not the owner.</b> You choose which AI runs (a local CLI or your own API key) and what it can touch.</li>
 </ul>
 <div class="note"><b>Beta.</b> DiagraMinder is in beta: keep your own copies of anything that matters. The app exports to Obsidian, PDF, PNG and Word.</div>`,
@@ -40,7 +40,7 @@ const DOCS = [
 <h2>Tres ideas para arrancar</h2>
 <ul>
   <li><b>Corre en tu máquina.</b> El proyecto que compartís con tu agente vive donde vive tu agente. Los proyectos se guardan en tu navegador y, con el backend corriendo, como archivos reales en tu disco.</li>
-  <li><b>Todo queda versionado.</b> Los cambios se guardan con fecha y autor, así todo lo que hiciste —o hizo una IA— se puede deshacer.</li>
+  <li><b>Todo queda versionado.</b> Cada cambio queda con su fecha en el historial del proyecto, así todo lo que hiciste —o hizo una IA— se puede deshacer.</li>
   <li><b>La IA es invitada, no dueña.</b> Vos elegís qué IA corre (un CLI local o tu propia API key) y qué puede tocar.</li>
 </ul>
 <div class="note"><b>Beta.</b> DiagraMinder está en beta: guardá tus propias copias de lo que te importe. La app exporta a Obsidian, PDF, PNG y Word.</div>`,
@@ -551,19 +551,19 @@ const DOCS = [
 // ============================ REFERENCIA ============================
 {
   id: "versions", g: "ref",
-  t: { en: "Versions and undo", es: "Versiones y deshacer" },
+  t: { en: "History and undo", es: "Historial y deshacer" },
   b: {
-    en: `<p class="lead">Every diagram mode has a <b>Versions</b> button: the history of the project, with date and author.</p>
+    en: `<p class="lead">Every diagram mode has a <b>History</b> button: one line with every change to the project, each with its date.</p>
 <ul>
-  <li>Changes are snapshotted as you work, and you can restore any point.</li>
-  <li>The author says whether it was you or an AI — and which agent, when it came from the orchestrator.</li>
-  <li>The orchestrator saves a snapshot <b>before every turn that writes</b>, which is what makes an agent's work undoable.</li>
+  <li>Changes are saved as you work (a drag is one change, not hundreds), and you can go back to any point.</li>
+  <li><b>Ctrl+Z</b> and <b>Ctrl+Y</b> move along that same line. If you go back and then make a new change, what you had undone is discarded, as in any editor.</li>
+  <li>The orchestrator also saves a copy of everything an agent can edit <b>before every turn</b>, which is what makes an agent's work undoable.</li>
 </ul>`,
-    es: `<p class="lead">Todos los modos de diagrama tienen el botón <b>Versiones</b>: el historial del proyecto, con fecha y autor.</p>
+    es: `<p class="lead">Todos los modos de diagrama tienen el botón <b>Historial</b>: una sola línea con cada cambio del proyecto, cada uno con su fecha.</p>
 <ul>
-  <li>Los cambios se van guardando mientras trabajás, y podés restaurar cualquier punto.</li>
-  <li>El autor dice si fuiste vos o una IA — y qué agente, cuando vino del orquestador.</li>
-  <li>El orquestador guarda un snapshot <b>antes de cada turno que escribe</b>, que es lo que hace deshacible el trabajo de un agente.</li>
+  <li>Los cambios se van guardando mientras trabajás (arrastrar algo es un cambio, no cientos), y podés volver a cualquier punto.</li>
+  <li><b>Ctrl+Z</b> y <b>Ctrl+Y</b> se mueven por esa misma línea. Si volvés atrás y hacés un cambio nuevo, lo que habías deshecho se descarta, como en cualquier editor.</li>
+  <li>El orquestador además guarda una copia de todo lo que un agente puede editar <b>antes de cada turno</b>, que es lo que hace deshacible el trabajo de un agente.</li>
 </ul>`,
   },
 },
