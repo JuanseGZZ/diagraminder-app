@@ -25,21 +25,21 @@ const DOCS = [
   t: { en: "What DiagraMinder is", es: "Qué es DiagraMinder" },
   b: {
     en: `<p class="lead">Your project's context, on a canvas you and your agent edit at the same time.</p>
-<p>It is not a diagramming app that happens to have AI. It is <b>shared memory between you and your coding agent</b>, which looks like a diagram because a diagram is the only way a human reads a graph of context at a glance.</p>
+<p>It is not a diagramming app that happens to have AI. It is <b>a shared project between you and your coding agent</b>, which looks like a diagram because a diagram is the only way a human reads a graph of context at a glance.</p>
 <p>Claude Code reads the organigram before touching the repo and writes down what is missing in the activities diagram — and you watch it change on screen, live, while it works.</p>
 <h2>Three ideas worth knowing up front</h2>
 <ul>
-  <li><b>It runs on your machine.</b> Shared memory between you and your agent lives where your agent lives. Projects are stored in your browser and, with the backend running, as real files on your disk.</li>
+  <li><b>It runs on your machine.</b> The project you share with your agent lives where your agent lives. Projects are stored in your browser and, with the backend running, as real files on your disk.</li>
   <li><b>Everything is versioned.</b> Changes are snapshotted with date and author, so anything you —or an AI— did can be rolled back.</li>
   <li><b>The AI is a guest, not the owner.</b> You choose which AI runs (a local CLI or your own API key) and what it can touch.</li>
 </ul>
 <div class="note"><b>Beta.</b> DiagraMinder is in beta: keep your own copies of anything that matters. The app exports to Obsidian, PDF, PNG and Word.</div>`,
     es: `<p class="lead">El contexto de tu proyecto, en un canvas que vos y tu agente editan a la vez.</p>
-<p>No es un diagramador que además tiene IA. Es <b>memoria compartida entre vos y tu agente de código</b>, que se ve como un diagrama porque un diagrama es la única forma en que un humano lee un grafo de contexto de un vistazo.</p>
+<p>No es un diagramador que además tiene IA. Es <b>un proyecto compartido entre vos y tu agente de código</b>, que se ve como un diagrama porque un diagrama es la única forma en que un humano lee un grafo de contexto de un vistazo.</p>
 <p>Claude Code lee el organigrama antes de tocar el repo y escribe en el diagrama de actividades lo que falta — y vos lo ves cambiar en la pantalla, en vivo, mientras trabaja.</p>
 <h2>Tres ideas para arrancar</h2>
 <ul>
-  <li><b>Corre en tu máquina.</b> La memoria compartida entre vos y tu agente vive donde vive tu agente. Los proyectos se guardan en tu navegador y, con el backend corriendo, como archivos reales en tu disco.</li>
+  <li><b>Corre en tu máquina.</b> El proyecto que compartís con tu agente vive donde vive tu agente. Los proyectos se guardan en tu navegador y, con el backend corriendo, como archivos reales en tu disco.</li>
   <li><b>Todo queda versionado.</b> Los cambios se guardan con fecha y autor, así todo lo que hiciste —o hizo una IA— se puede deshacer.</li>
   <li><b>La IA es invitada, no dueña.</b> Vos elegís qué IA corre (un CLI local o tu propia API key) y qué puede tocar.</li>
 </ul>

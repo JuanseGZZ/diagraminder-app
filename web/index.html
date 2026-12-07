@@ -4,7 +4,7 @@
   <!-- SEO (Search Console, 2026-10-24). El título es lo que Google muestra como enlace:
        nombre + qué es. `keywords` Google lo ignora (Bing casi); va igual, barato.
        El backend inyecta su <script> en el PRIMER "<head>": que siga habiendo uno solo. -->
-  <title>DiagraMinder — Shared project memory for you and your AI coding agent</title>
+  <title>DiagraMinder — Shared project for you and your AI coding agent</title>
   <link rel="canonical" href="https://diagraminder.com/">
   <meta name="keywords" content="diagram tool, AI coding agent, Claude Code, MCP server, project context, local-first, code map, flowchart, mind map, org chart, agent orchestration, developer tool">
   <meta name="robots" content="index, follow">
@@ -47,7 +47,7 @@
   <!-- ?v= rompe el cache del borde cuando cambia el CSS. El nginx de infra/web ya
        manda no-cache, pero una copia vieja YA cacheada sobrevive hasta su TTL: subir
        este número la invalida al instante (index.html se sirve siempre fresco). -->
-  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=121">
+  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=122">
 </head>
 
 <body>
@@ -1183,7 +1183,7 @@
 
     <div class="hv-wrap hv-hero-copy">
       <button type="button" class="hv-pill hv-fade" data-hv-go="hv-modes" style="animation-delay:0s"><span class="hv-new">NEW</span><span>Code map — your agent asks the map instead of reading everything</span><span class="hv-pill-arrow" aria-hidden="true">→</span></button>
-      <h1 class="hv-h1"><span class="hv-w" style="animation-delay:.10s">Shared memory for</span> <span class="hv-w" style="animation-delay:.28s"><span class="hv-you">you</span></span> <span class="hv-w" style="animation-delay:.40s">and your</span> <span class="hv-shine" style="animation-delay:.55s,1.6s">coding agent.</span></h1>
+      <h1 class="hv-h1"><span class="hv-w" style="animation-delay:.10s">Shared project for</span> <span class="hv-w" style="animation-delay:.28s"><span class="hv-you">you</span></span> <span class="hv-w" style="animation-delay:.40s">and your</span> <span class="hv-shine" style="animation-delay:.55s,1.6s">coding agent.</span></h1>
       <p class="hv-lede hv-fade" style="animation-delay:.8s">The context of your project, in a canvas you and your agent edit at the same time. Claude Code reads your diagrams before it touches the repo, and writes back what it learned and what is left.</p>
       <div class="hv-ctas hv-fade" style="animation-delay:.95s">
         <a id="hv-dl" class="hv-btn hv-btn-p dm-web-only" href="https://github.com/JuanseGZZ/diagraminder-app/releases/latest/download/DiagraMinder-mac.zip" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span id="hv-dl-label">Download for macOS</span></a>
@@ -1565,7 +1565,7 @@
   <!-- ?v= igual que en el CSS: mientras el zone setting "Browser Cache TTL" de
        Cloudflare pise el no-cache del origen, subir este número es lo único que
        invalida el bundle YA cacheado en los navegadores. -->
-  <script type="module" src="./dist/bundle.js?v=121"></script>
+  <script type="module" src="./dist/bundle.js?v=122"></script>
   <!-- el aviso de estadísticas: solo en diagraminder.com, y el beacon solo si se acepta -->
   <script src="/legal/consent.js?v=2" defer></script>
 </body>
