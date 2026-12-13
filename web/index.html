@@ -47,7 +47,7 @@
   <!-- ?v= rompe el cache del borde cuando cambia el CSS. El nginx de infra/web ya
        manda no-cache, pero una copia vieja YA cacheada sobrevive hasta su TTL: subir
        este número la invalida al instante (index.html se sirve siempre fresco). -->
-  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=124">
+  <link rel="stylesheet" href="app/bolzaDeEstilos/styles.css?v=125">
 </head>
 
 <body>
@@ -717,6 +717,7 @@
       <button id="freeAddNodeBtn" class="toolbar-btn toolbar-btn--menu"><svg class="toolbar-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add node</button>
       <button id="shapesBtn" class="toolbar-btn"><svg class="toolbar-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.6-1l4.7-8a.7.7 0 0 1 1.2 0l4.7 8a.7.7 0 0 1-.6 1z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>Shapes</button>
       <button id="free-arrange-btn" class="toolbar-btn" title="Arrange the nodes automatically, with as few crossing arrows as possible. Only the selected ones if you selected two or more. Ctrl+Z undoes it."><svg class="toolbar-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6M18 9v6"/></svg>Arrange</button>
+      <button id="free-tidy-arrows-btn" class="toolbar-btn" title="Point every arrow at its nodes: it leaves from the side facing where it goes and arrives on the side facing where it comes from, ordered so they don't cross. Nodes stay put. Only the arrows of the selected nodes if you selected any. Ctrl+Z undoes it."><svg class="toolbar-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="5" height="6" rx="1"/><rect x="17" y="3" width="5" height="6" rx="1"/><rect x="17" y="15" width="5" height="6" rx="1"/><path d="M7 11c5 0 5-5 9.5-5M7 13c5 0 5 5 9.5 5"/><path d="M14.5 4.5 16.5 6l-2 1.5M14.5 16.5l2 1.5-2 1.5"/></svg>Tidy arrows</button>
 
       <div class="toolbar-sep"></div>
 
@@ -1565,7 +1566,7 @@
   <!-- ?v= igual que en el CSS: mientras el zone setting "Browser Cache TTL" de
        Cloudflare pise el no-cache del origen, subir este número es lo único que
        invalida el bundle YA cacheado en los navegadores. -->
-  <script type="module" src="./dist/bundle.js?v=124"></script>
+  <script type="module" src="./dist/bundle.js?v=125"></script>
   <!-- el aviso de estadísticas: solo en diagraminder.com, y el beacon solo si se acepta -->
   <script src="/legal/consent.js?v=2" defer></script>
 </body>
