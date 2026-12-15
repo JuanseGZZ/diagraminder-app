@@ -3564,16 +3564,23 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
 .free-dot {
   position: absolute;
   zoom: calc(1 / var(--zoom, 1));
-  width: 11px; height: 11px;
+  width: 14px; height: 14px;
   border-radius: 50%;
   background: var(--accent);
   border: 2px solid var(--surface);
   opacity: 0;
-  transition: opacity .1s;
+  transition: opacity .1s, scale .12s;
   cursor: crosshair;
   z-index: 4;
 }
-.free-node:hover .free-dot { opacity: 1; }
+/* Por cercanía (2026-12-15): se ve SOLO la del lado al que se acerca el puntero
+   (`data-near-side`, lo pone event.js) y crece un poco al acercarse a ella (`.near`).
+   Las ocultas siguen agarrables: opacity no les saca los eventos. */
+.free-node[data-near-side="top"]    > .free-dot[data-side="top"],
+.free-node[data-near-side="bottom"] > .free-dot[data-side="bottom"],
+.free-node[data-near-side="left"]   > .free-dot[data-side="left"],
+.free-node[data-near-side="right"]  > .free-dot[data-side="right"] { opacity: 1; }
+.free-dot.near { scale: 1.45; }
 
 /* nodo al que se "pega" una flecha mientras se arrastra (imán) */
 .free-node.snap-target { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -3593,8 +3600,14 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
 .free-dot[data-side="bottom"] { bottom: -7px; left: 50%; transform: translateX(-50%); }
 .free-dot[data-side="left"]   { left: -7px;  top: 50%;  transform: translateY(-50%); }
 .free-dot[data-side="right"]  { right: -7px; top: 50%;  transform: translateY(-50%); }
-/* área de agarre más grande que la bolita visible */
-.free-dot::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+/* área de agarre más grande que la bolita visible, pero solo HACIA AFUERA del nodo: muy
+   alejado el nodo mide ~30px en pantalla y un agarre parejo llegaba hasta su centro, así
+   que el clic para seleccionarlo agarraba una bolita (2026-12-15) */
+.free-dot::before { content: ""; position: absolute; inset: -7px; }
+.free-dot[data-side="top"]::before    { bottom: 0; }
+.free-dot[data-side="bottom"]::before { top: 0; }
+.free-dot[data-side="left"]::before   { right: 0; }
+.free-dot[data-side="right"]::before  { left: 0; }
 
 /* El aside flota SOBRE el board solo en teléfonos (≤860): a 860–1300 el nav
    colapsa a burger pero el explorer sigue siendo una COLUMNA que empuja el
