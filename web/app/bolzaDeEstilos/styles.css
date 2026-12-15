@@ -3411,6 +3411,15 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
 }
 .zoom-far .free-arrow-bar,
 .ver-preview-board .free-arrow-bar { display: none; }
+/* con VARIAS flechas seleccionadas, cuántas son (lo que se toque se aplica a todas) */
+.free-arrow-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; padding: 0 6px;
+  font: 600 11px/1 var(--font-ui, 'Inter', system-ui, sans-serif);
+  color: var(--accent);
+  border-right: 1px solid var(--border);
+  margin-right: 2px;
+}
 
 /* Desplegable de la barra (color, dirección), como el menú de Obsidian */
 .free-pop {
