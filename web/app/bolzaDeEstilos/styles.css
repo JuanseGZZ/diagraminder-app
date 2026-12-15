@@ -120,10 +120,10 @@
   --btn-border: var(--border);
 
   /* layout — no tocar */
-  --cell-w:  360px;
-  --cell-h:  280px;
-  --box-w:   260px;
-  --box-h:   200px;
+  --cell-w:  304px;   /* organigrama v2 (2026-12-15): eran 360 × 280 con cartas de 260 × 200 */
+  --cell-h:  236px;
+  --box-w:   248px;
+  --box-h:   168px;
   --box-b:   1px;
   --wire:    2px;
   --pad-x:   24px;
@@ -11314,3 +11314,124 @@ body { background: var(--bg); }
 .docs-dock-btn.is-primary { background: linear-gradient(180deg, #5b7cff, #3d5cf0); color: #fff; }
 /* la regla vieja `.docs-new-card span` (texto chico gris) no puede pisar la etiqueta de tipo */
 .docs-new-modal .docs-new-card .docs-badge { font: 600 9.5px var(--font-mono); letter-spacing: .04em; }
+
+
+/* ==========================================================================
+   ORGANIGRAMA v2 (2026-12-15)
+   «Si me alejo mucho se ve terriblemente mal»: alejado, el título iba a 15px/zoom (hasta
+   56px) en una carta de 260px y centrado con flex + overflow:hidden, así que las palabras
+   largas se cortaban por los DOS costados y las líneas por arriba y por abajo. Y de cerca
+   la carta sin descripción mostraba un recuadro vacío y una franja de 30px reservada para
+   botones invisibles. Va todo con :is(#board, .ver-preview-board).organigram-mode adelante para ganarle a las capas
+   viejas de arriba (polish v1 y los overrides del tema) sin !important. El :is() suma la
+   vista previa del Historial, que dibuja el organigrama fuera de #board (doc 08), y como
+   toma la especificidad de #board no pierde contra nada.
+   ========================================================================== */
+
+/* cables: nunca más finos que ~1.5px EN PANTALLA (alejado se perdían). El color de
+   «Lines colors» va inline en el #board y le sigue ganando a este default. */
+:is(#board, .ver-preview-board).organigram-mode {
+  --wire: max(2px, calc(1.5px / var(--zoom, 1)));
+  --wire-color: #4a5060;
+}
+:is(#board, .ver-preview-board).organigram-mode .edge.down::after {
+  width: calc(var(--wire) * 4); height: calc(var(--wire) * 4);
+}
+
+/* la carta */
+:is(#board, .ver-preview-board).organigram-mode .box {
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--box-color, var(--surface2)) 14%, var(--surface2));
+  box-shadow: inset 0 3px 0 var(--box-color, transparent), 0 10px 28px -16px #000;
+}
+:is(#board, .ver-preview-board).organigram-mode .box:hover {
+  box-shadow: inset 0 3px 0 var(--box-color, transparent), 0 18px 40px -18px #000, 0 0 0 1px rgba(255,255,255,.08);
+}
+:is(#board, .ver-preview-board).organigram-mode .box[data-shape="sharp"]   { border-radius: 0; }
+:is(#board, .ver-preview-board).organigram-mode .box[data-shape="rounded"] { border-radius: 24px; }
+:is(#board, .ver-preview-board).organigram-mode .box[data-shape="pill"]    { border-radius: 100px; }
+
+/* la raíz de cada bloque es la cabeza del organigrama: tinte de acento (o de su color) */
+:is(#board, .ver-preview-board).organigram-mode .box.is-root {
+  background: color-mix(in oklab, var(--box-color, var(--accent)) 22%, var(--surface2));
+  border-color: color-mix(in oklab, var(--box-color, var(--accent)) 60%, var(--border));
+}
+:is(#board, .ver-preview-board).organigram-mode .box.is-root.on-dark-bg { background: var(--box-color); }
+
+/* los botones del header (⋯ ▲ ×) flotan ARRIBA de la carta, a la derecha, en vez de
+   reservar una franja de 30px adentro: encima del título lo tapaban, y en el centro
+   pisarían el cable que sube al padre. Entran en los 34px entre la T y la carta. */
+:is(#board, .ver-preview-board).organigram-mode .box .box-header {
+  position: absolute; bottom: calc(100% + 4px); right: 0; z-index: 2;
+  height: auto; padding: 2px; gap: 1px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+:is(#board, .ver-preview-board).organigram-mode .box .box-header > * { pointer-events: auto; }
+:is(#board, .ver-preview-board).organigram-mode .cell:is(:hover, :focus-within) .box .box-header {
+  background: var(--surface-el);
+  box-shadow: 0 0 0 1px var(--border), 0 6px 16px -8px #000;
+}
+
+/* título: arriba a la izquierda si hay descripción; si no, centrado en la carta */
+:is(#board, .ver-preview-board).organigram-mode .box .box-title,
+:is(#board, .ver-preview-board).organigram-mode .box.collapsed .box-title {
+  flex: 0 0 auto;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  max-height: none;
+  overflow: hidden;
+  padding: 16px 18px 8px;
+  font: 600 15px/1.35 var(--font-ui);
+  letter-spacing: -.01em;
+  text-align: left;
+  border: 0;
+  overflow-wrap: anywhere;   /* a word longer than the line breaks instead of spilling out */
+}
+:is(#board, .ver-preview-board).organigram-mode .box:is(:not(.has-desc), .collapsed) .box-title {
+  margin-block: auto;
+  padding: 12px 20px;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+  -webkit-line-clamp: 4;
+}
+:is(#board, .ver-preview-board).organigram-mode .box.is-root .box-title { font-weight: 700; font-size: 17px; }
+
+/* la descripción: texto suelto bajo el título, sin el recuadro de antes */
+:is(#board, .ver-preview-board).organigram-mode .box .box-body {
+  margin: 0; border: 0; border-radius: 0; background: none;
+  padding: 0 18px 14px;
+}
+:is(#board, .ver-preview-board).organigram-mode .box:not(.has-desc) .box-body { display: none; }
+
+/* ===== alejado (zoom < 0.6, ZOOM_LOD de event.js): la carta es una tarjeta de título =====
+   La letra apunta a ~13px en pantalla pero se topa en 32px de board: así entran 4 líneas
+   de ~13 letras en la carta (248 × 168) y queda aire abajo para la pastilla de hijos. Lo
+   que no entra termina en «…», y una palabra más larga que el renglón se parte con guion
+   (`hyphens`, según el lang que pone i18n) en vez de salirse por los costados. */
+:is(#board, .ver-preview-board).organigram-mode.zoom-far .box {
+  background: color-mix(in oklab, var(--box-color, var(--surface2)) 32%, var(--surface2));
+  box-shadow: inset 0 0 0 calc(1px / var(--zoom, 1)) color-mix(in oklab, var(--box-color, var(--border-strong)) 70%, transparent);
+}
+:is(#board, .ver-preview-board).organigram-mode.zoom-far .box.is-root {
+  background: color-mix(in oklab, var(--box-color, var(--accent)) 45%, var(--surface2));
+}
+:is(#board, .ver-preview-board).organigram-mode.zoom-far .box.on-dark-bg { background: var(--box-color); }
+:is(#board, .ver-preview-board).organigram-mode.zoom-far .box .box-title {
+  margin-block: auto;
+  padding: 0 14px;
+  font-size: min(calc(13px / var(--zoom, 1)), 32px);
+  font-weight: 600;
+  line-height: 1.12;
+  text-align: center;
+  -webkit-line-clamp: 4;
+  hyphens: auto;
+}
+/* la pastilla de hijos baja hasta quedar casi toda afuera: no pisa la última línea */
+:is(#board, .ver-preview-board).organigram-mode.zoom-far .btn-kids {
+  bottom: auto; top: 100%;
+  transform: translate(-50%, -15%);
+}
+/* los + y el header miden 6px en pantalla a esta distancia: no sirven, no se muestran */
+:is(#board, .ver-preview-board).organigram-mode.zoom-far .cell .select-add { display: none; }
+
