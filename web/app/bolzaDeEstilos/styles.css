@@ -3360,8 +3360,16 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
    borrar · color · encuadrar · editar. Aparece con el nodo SELECCIONADO (uno solo, la
    clase `fc-one-selected` del board), no con el hover: es el foco, como en Obsidian.
    Discreta: el fondo del canvas, borde fino, sin sombra fuerte y pegada al nodo. */
+/* Las barras de acciones (nodo y flecha) viven ADENTRO del lienzo, que se escala con el
+   zoom (CSS zoom en #board): alejado, quedaban de juguete — «re chiquitito estando lejos»
+   (2026-12-15). Llevan su propio `zoom: 1/--zoom`, así su zoom efectivo es 1 y miden lo
+   mismo en pantalla a cualquier zoom. Con `zoom` y no con `transform: scale`: escalada, el
+   texto de la barra (cuántas flechas) se dibujaba a 11 × 0.29 = 3 px, Chrome lo subía a su
+   mínimo de 6 y al agrandarlo de vuelta quedaba gigante. Con `zoom`, sus longitudes (también
+   left/top/bottom) ya son px de pantalla. */
 .free-node-bar {
   position: absolute;
+  zoom: calc(1 / var(--zoom, 1));
   left: 50%;
   bottom: calc(100% + 10px);   /* el contorno de la selección sobresale ~6px */
   transform: translateX(-50%);
@@ -3379,8 +3387,7 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
 /* el nodo seleccionado va arriba de sus vecinos, si no la barra queda tapada por el de
    al lado. Los grupos no: tienen que seguir detrás de lo que agrupan. */
 .free-node:not(.type-grupo).selected { z-index: 2; }
-/* muy alejado o en el preview del historial, no estorba */
-.zoom-far .free-node-bar,
+/* en el preview del historial no estorba (muy alejado SÍ se muestra: mide lo mismo que de cerca) */
 .ver-preview-board .free-node-bar { display: none; }
 .free-node-bar-btn {
   width: 26px; height: 26px;
@@ -3400,6 +3407,11 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
    mientras existe: se crea al seleccionar y se borra al soltar. */
 .free-arrow-bar {
   position: absolute;
+  zoom: calc(1 / var(--zoom, 1));
+  /* el JS deja el ancla en coords LÓGICAS (--ax/--ay); con zoom efectivo 1, left/top van en
+     px de pantalla: × --zoom. Al cambiar el zoom se reacomoda sola, sin re-render. */
+  left: calc(var(--ax, 0) * var(--zoom, 1) * 1px);
+  top: calc(var(--ay, 0) * var(--zoom, 1) * 1px);
   transform: translate(-50%, calc(-100% - 14px));
   display: flex; gap: 0;
   padding: 2px;
@@ -3409,7 +3421,6 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
   z-index: 6;
   white-space: nowrap;
 }
-.zoom-far .free-arrow-bar,
 .ver-preview-board .free-arrow-bar { display: none; }
 /* con VARIAS flechas seleccionadas, cuántas son (lo que se toque se aplica a todas) */
 .free-arrow-count {
