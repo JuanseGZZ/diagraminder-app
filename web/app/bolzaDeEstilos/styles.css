@@ -3557,8 +3557,13 @@ body.orch-panel-open .orch-bar { left: calc((100vw - min(var(--orch-pw, 460px), 
 .free-node.selected .free-node-resize::after { opacity: .8; }
 .free-node-resize:hover::after { opacity: 1; border-color: var(--accent); }
 
+/* Las bolitas de conexión miden lo mismo en pantalla a cualquier zoom, como las barras de
+   acciones (ver .free-node-bar): alejado quedaban ínfimas y no había de dónde agarrar para
+   tirar una flecha (2026-12-15). Con zoom efectivo 1, su top/left/-7px y su área de agarre
+   (::before) también son px de pantalla. */
 .free-dot {
   position: absolute;
+  zoom: calc(1 / var(--zoom, 1));
   width: 11px; height: 11px;
   border-radius: 50%;
   background: var(--accent);
