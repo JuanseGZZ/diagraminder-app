@@ -1103,6 +1103,12 @@ body {
 /* Mientras se arrastra un extremo de la flecha, su cartel quedaría colgado en el punto
    medio VIEJO —lejos de la flecha— y se lee como un error de dibujo. */
 .free-arrow-label.dragging { display: none; }
+/* El cartel de una flecha RECURSIVA va al costado del lazo, colgado del borde que dice
+   `data-anchor` (freeCanvas.loopLabel): encima, una pastilla tapaba el girito entero. */
+.free-arrow-label[data-anchor="l"] { transform: translate(0, -50%); }
+.free-arrow-label[data-anchor="r"] { transform: translate(-100%, -50%); }
+.free-arrow-label[data-anchor="b"] { transform: translate(-50%, -100%); }
+.free-arrow-label[data-anchor="t"] { transform: translate(-50%, 0); }
 
 .free-node {
   position: absolute;
