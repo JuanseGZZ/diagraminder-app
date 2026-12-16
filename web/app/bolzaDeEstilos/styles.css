@@ -11543,3 +11543,79 @@ body { background: var(--bg); }
   content: attr(data-placeholder); position: absolute; pointer-events: none;
   color: var(--text-muted); font-style: italic;
 }
+
+/* ===== listas desplegables (toggle lists, app/editor/toggleBlock.js, 2026-12-16) =====
+   <details class="dm-toggle"><summary>título</summary>…</details>, como las de Notion: el ▸
+   a la izquierda pliega lo de adentro, que va con sangría. Se ven igual en el editor, la
+   tarjeta del canvas, el .docx y el Markdown leído. El ancho del ▸ (24px) es el que usa
+   toggleBlock.js (TOGGLE_MARKER_W) para saber si el clic fue en el ▸ o en el texto. */
+details.dm-toggle { margin: 2px 0; }
+details.dm-toggle > summary {
+  display: block; list-style: none; position: relative;
+  padding-left: 24px; cursor: pointer; min-height: 1.4em;
+}
+details.dm-toggle > summary::-webkit-details-marker { display: none; }
+details.dm-toggle > summary::before {
+  content: ""; position: absolute; left: 6px; top: calc(.75em - 5px);
+  border-style: solid; border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent currentColor;
+  opacity: .55; transition: transform .15s ease, opacity .15s ease;
+  cursor: pointer;
+}
+details.dm-toggle > summary:hover::before { opacity: 1; }
+details.dm-toggle[open] > summary::before { transform: rotate(90deg); }
+details.dm-toggle > :not(summary) { margin-left: 24px; }
+details.dm-toggle > summary > :is(p, div) { display: inline; margin: 0; }
+[contenteditable="true"] details.dm-toggle > summary { cursor: text; }
+details.dm-toggle > summary.dm-ph::after {
+  content: attr(data-placeholder); color: var(--text-muted); pointer-events: none;
+  position: absolute; left: 24px; top: 0;   /* el título vacío tiene un <br>: al costado, no debajo */
+}
+/* en la hoja clara de la Vista Word el ▸ toma el color del texto (currentColor): nada que hacer */
+
+/* ===== la barra del documento, ocultable (Documents, 2026-12-16) =====
+   La ⌃ al final de la barra la esconde; queda una franja de 10px que la vuelve a mostrar
+   (la ⌄ se asoma al pasar el mouse; en pantallas táctiles se ve siempre). En el celular
+   la barra ya es el desplegable del ☰: ni el botón ni la franja. */
+.docs-bar-show { display: none; }
+#docs-viewer.docs-bar-hidden > .docs-bar { display: none; }
+#docs-viewer.docs-bar-hidden > .docs-bar-show {
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 10px; width: 100%; padding: 0; margin: 0; border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: var(--bg); color: var(--text-muted); cursor: pointer; overflow: hidden;
+  transition: flex-basis .12s ease, color .12s ease;
+}
+#docs-viewer.docs-bar-hidden > .docs-bar-show svg { opacity: 0; transition: opacity .12s ease; }
+#docs-viewer.docs-bar-hidden > .docs-bar-show:is(:hover, :focus-visible) { flex-basis: 18px; color: var(--text); background: var(--surface); }
+#docs-viewer.docs-bar-hidden > .docs-bar-show:is(:hover, :focus-visible) svg { opacity: 1; }
+@media (hover: none) {
+  #docs-viewer.docs-bar-hidden > .docs-bar-show { flex-basis: 18px; }
+  #docs-viewer.docs-bar-hidden > .docs-bar-show svg { opacity: .7; }
+}
+.docs-narrow .docs-bar-hide { display: none !important; }
+.docs-narrow #docs-viewer.docs-bar-hidden > .docs-bar-show { display: none; }
+
+/* ===== el dedo en el canvas (app/ui/touch.js, 2026-12-16) =====
+   Sin :hover con el dedo: lo que aparece al pasar el mouse aparece en lo TOCADO
+   (`.touch-hover`, lo pone touch.js). Y en pantallas táctiles las bolitas de conexión del
+   nodo seleccionado se ven todas y más grandes: de ahí se tira una flecha con el dedo. */
+.cell.touch-hover :is(.btn-collapse, .btn-del, .select-ellipsis, .select-add) { opacity: 1; pointer-events: auto; transform: none; }
+.act-node.touch-hover :is(.act-add, .act-node-del, .act-node-up, .act-node-down) { opacity: 1; }
+.free-node.touch-hover .free-node-resize::after { opacity: .8; }
+.touch-dragging { opacity: .35; }
+.touch-drag-ghost { box-shadow: var(--shadow-pop); border-radius: 10px; }
+@media (pointer: coarse) {
+  .free-node.selected > .free-dot { opacity: 1; }
+  .free-dot { width: 20px; height: 20px; }
+  .free-dot[data-side="top"]    { top: -10px; }
+  .free-dot[data-side="bottom"] { bottom: -10px; }
+  .free-dot[data-side="left"]   { left: -10px; }
+  .free-dot[data-side="right"]  { right: -10px; }
+}
+/* el canvas maneja el dedo entero (touch.js): sin el scroll ni el zoom de página del
+   navegador. Documents y el Code map (body.full-board) traen el suyo. */
+body:not(.full-board) #boardContainer { touch-action: none; }
+/* el visor de PDF: un dedo scrollea (nativo), el pellizco es el zoom del PDF (touch.js),
+   no el de la página entera */
+.doc-pdf-scroller { touch-action: pan-x pan-y; }
